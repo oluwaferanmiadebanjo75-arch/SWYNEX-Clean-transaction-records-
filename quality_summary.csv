@@ -1,0 +1,13 @@
+metric,value,note
+raw_rows_read,525,Data rows in the input file (header excluded)
+exact_duplicates_removed,25,Rows identical in all 8 fields to an earlier row; first copy kept
+rows_after_dedup,500,raw_rows_read - exact_duplicates_removed
+quarantined_rows,17,Rows failing a validation rule (kept out of the clean file)
+  quarantined_invalid_date,10,"A row can fail more than one rule, so these can sum to more than quarantined_rows"
+  quarantined_missing_unit_price,8,"A row can fail more than one rule, so these can sum to more than quarantined_rows"
+accepted_rows,483,Rows written to retail-sales-clean.csv
+accepted_returned_rows,39,Accepted rows with returned=1 (line_revenue blank)
+accepted_rows_with_revenue,444,Accepted rows with line_revenue computed
+category_labels_normalised,8,Accepted rows whose category label was trimmed / case-fixed
+order_id_conflicts,0,"order_ids on >1 accepted row with different content (kept, flagged)"
+reconciliation_ok,1,1 if accepted + duplicates + quarantined == raw rows

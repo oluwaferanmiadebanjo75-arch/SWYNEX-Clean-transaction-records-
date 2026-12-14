@@ -22,24 +22,26 @@ Of the 483 clean rows, 39 are returned orders (`returned = 1`), and 444 have `li
 
 | Deliverable | File |
 |---|---|
-| Clean CSV | `data/clean/retail-sales-clean.csv` |
-| Quality log (row-level) | `quality-log/quality_log.csv` |
-| Quality summary and reconciliation | `quality-log/quality_summary.csv` |
-| Validation cases (expected, observed, evidence) | `validation/validation-log.csv` |
-| Quarantined rows with reasons | `data/quarantine/quarantined-rows.csv` |
-| Duplicates removed | `data/quarantine/duplicate-rows-removed.csv` |
-| Original input (never modified) | `data/raw/retail-sales-raw.csv` |
+| Clean CSV | `retail-sales-clean.csv` |
+| Quality log (row-level) | `quality_log.csv` |
+| Quality summary and reconciliation | `quality_summary.csv` |
+| Validation cases (expected, observed, evidence) | `validation-log.csv` |
+| Quarantined rows with reasons | `quarantined-rows.csv` |
+| Duplicates removed | `duplicate-rows-removed.csv` |
+| Original input (never modified) | `retail-sales-raw.csv` |
 | Cleaning script | `clean_transactions.py` |
-| Test runner and synthetic test inputs | `tests/` |
-| Test console log | `evidence/test_output.txt` |
+| Test runner (also re-creates the synthetic test inputs) | `run_validation.py` |
+| Synthetic test inputs (made for the tests) | `synthetic_*.csv` |
+| *(Note)* `synthetic_zero_byte.csv` is an empty file used by test T02. It is not stored in the repo and is re-created whenever `run_validation.py` runs. | |
+| Test console log | `test_output.txt` |
 
 ## How to run
 
 Requirements: Python 3.8 or newer. The cleaner uses only the standard library. The test runner also needs pandas (`pip install pandas`).
 
 ```bash
-python clean_transactions.py        # reads data/raw/retail-sales-raw.csv, writes clean, quarantine and log files
-python tests/run_validation.py      # re-runs all validation cases and rewrites validation/validation-log.csv
+python clean_transactions.py        # reads retail-sales-raw.csv, writes clean, quarantine and log files
+python run_validation.py      # re-runs all validation cases and rewrites validation-log.csv
 ```
 
 Optional flags: `--input PATH` and `--outdir PATH`. Exit code `2` means the input file was missing, empty or had an unexpected header.
@@ -74,7 +76,7 @@ Optional flags: `--input PATH` and `--outdir PATH`. Exit code `2` means the inpu
 | T04 | Duplicate order IDs: copies removed, distinct transactions kept, conflicts flagged | PASS |
 | T05 | Category labels trimmed and normalised | PASS |
 
-Full expected-versus-observed detail and evidence references are in `validation/validation-log.csv`. Test inputs in `tests/synthetic/` are synthetic and created only for these tests.
+Full expected-versus-observed detail and evidence references are in `validation-log.csv`. The `synthetic_*.csv` test inputs are synthetic and created only for these tests.
 
 ## Limitations
 
@@ -86,4 +88,3 @@ Full expected-versus-observed detail and evidence references are in `validation/
 ## Author
 
 Oluwaferanmi Adebanjo, Data Analyst Intern, SWYNEX Technologies
-
